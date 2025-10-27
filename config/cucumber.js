@@ -1,6 +1,6 @@
 module.exports = {
     default: {
-        tags: process.env.npm_config_TAGS || "",
+       // tags: process.env.npm_config_TAGS || "",
         formatOptions: {
             snippetInterface: "async-await"
         },
@@ -22,6 +22,7 @@ module.exports = {
             "json:test-results/cucumber-report.json",
             "rerun:@rerun.txt"
         ],
+        tags: "@test",
         parallel: 1
     },
     rerun: {

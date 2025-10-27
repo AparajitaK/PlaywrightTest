@@ -10,26 +10,32 @@ export default class RegisterPage {
     }
 
     private Elements = {
-        fName: "input[formcontrolname='firstname']",
-        lname: "input[formcontrolname='lastname']",
-        userName: "input[formcontrolname='username']",
+        fName: "input[formcontrolname='firstName']",
+        lname: "input[formcontrolname='lastName']",
+        userName: "input[formcontrolname='userName']",
         password: "input[formcontrolname='password']",
         confirmPassword: "input[formcontrolname='confirmPassword']",
         maleInput: "input[value='Male']",
         femaleInput: "input[value='Female']",
-        maleRadioBtn: "//span[contains(text(),'Male')]",
-        femaleRadioBtn: "//span[contains(text(),'Female')]",
-        regBtn: "button[color='primary']"
+        maleRadioBtn: "//*[contains(text(),'Male')]",
+        femaleRadioBtn: "//*[contains(text(),'Female')]",
+        regBtn: "//span[text()='Register']",
+        successRgMsg: "//*[contains(text(),'Registration successful')]"
     }
 
     async navigateToRegisterPage() {
-        await this.base.goto("https://bookcart.azurewebsites.net/register")
+        await this.page.goto('https://bookcart.azurewebsites.net/login', { waitUntil: 'networkidle' });
+    }
+    async navigateToAmazon(){
+        
+        await this.base.goto('https://www.amazon.in/', { waitUntil: 'networkidle' })
+        await this.page.waitForLoadState("load");
+    
     }
 
-
-    async registerUser(firstname: string, lastname: string, userName: string,
-        password: string, confirmPassword: string,
-        gender: string) {
+    async registerUser(firstname: string, lastname: string, userName: string,password: string, confirmPassword: string,gender: string) {
+       
+        await this.page.click(this.Elements.regBtn);
         await this.page.type(this.Elements.fName, firstname);
         await this.page.type(this.Elements.lname, lastname);
         // this must be unique always
@@ -43,8 +49,16 @@ export default class RegisterPage {
             await this.page.click(this.Elements.femaleRadioBtn);
             await expect(this.page.locator(this.Elements.femaleInput)).toBeChecked();
         }
-        const regBtn = this.page.locator(this.Elements.regBtn);
+      
+        const regBtn = this.page.locator(this.Elements.regBtn).nth(0);
         await regBtn.click();
+
+      
+    }
+    async registrationSuccess(){
+        await this.page.waitForSelector(this.Elements.successRgMsg);
+        await expect(this.page.locator(this.Elements.successRgMsg)).toBeVisible();
+       
     }
 
     async enterUsername(userName: string) {

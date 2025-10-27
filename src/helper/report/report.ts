@@ -4,14 +4,14 @@ report.generate({
     jsonDir: "test-results",
     reportPath: "test-results/reports/",
     reportName: "Playwright Automation Report",
-    pageTitle: "BookCart App test report",
+    pageTitle: "Iphone add to cart test report",
     displayDuration: false,
     metadata: {
         browser: {
             name: "chrome",
             version: "112",
         },
-        device: "Koushik - PC",
+        device: "Aparajita - PC",
         platform: {
             name: "Windows",
             version: "10",
@@ -20,7 +20,7 @@ report.generate({
     customData: {
         title: "Test Info",
         data: [
-            { label: "Project", value: "Book Cart Application" },
+            { label: "Project", value: "Add Iphone to cart" },
             { label: "Release", value: "1.2.3" },
             { label: "Cycle", value: "Smoke-1" }
         ],
